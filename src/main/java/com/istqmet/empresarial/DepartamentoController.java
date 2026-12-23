@@ -1,6 +1,6 @@
 package com.istqmet.empresarial;
 
-import jakarta.validation.*;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -22,6 +22,16 @@ public class DepartamentoController {
     @GetMapping("/{id}")
     public ResponseEntity<DepartamentoResponse> buscarPorId(@PathVariable Long id){
         return ResponseEntity.ok(departamentoService.buscarPorId(id));
+    }
+
+    @PostMapping
+    public ResponseEntity<DepartamentoResponse> crear(@Valid @RequestBody DepartamentoRequest req){
+        return ResponseEntity.status(HttpStatus.CREATED).body(departamentoService.crear(req));
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<DepartamentoResponse> actualizar(@PathVariable Long id, @Valid @RequestBody DepartamentoRequest req){
+        return ResponseEntity.ok(departamentoService.actualizar(id, req));
     }
 
     @DeleteMapping("/{id}")

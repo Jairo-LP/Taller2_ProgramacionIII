@@ -3,101 +3,423 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Empresarial - API de Gestión</title>
+    <title>Gestión Empresarial</title>
     <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            background: #f4f6f9;
-            color: #1f2937;
-            line-height: 1.6;
-        }
-        header {
-            background: #1e3a5f;
-            color: #fff;
-            padding: 3rem 1.5rem;
-            text-align: center;
-        }
-        header h1 { font-size: 2rem; margin-bottom: .5rem; }
-        header p { opacity: .85; }
-        main { max-width: 900px; margin: 2rem auto; padding: 0 1.5rem; }
-        h2 { font-size: 1.25rem; margin-bottom: 1rem; color: #1e3a5f; }
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-            gap: 1rem;
-            margin-bottom: 2rem;
-        }
-        .card {
-            background: #fff;
-            border: 1px solid #e5e7eb;
-            border-radius: 8px;
-            padding: 1.25rem;
-            text-decoration: none;
-            color: inherit;
-            transition: border-color .2s, box-shadow .2s;
-        }
-        .card:hover { border-color: #1e3a5f; box-shadow: 0 2px 8px rgba(30, 58, 95, .1); }
-        .card strong { display: block; color: #1e3a5f; margin-bottom: .25rem; }
-        .card code { font-size: .85rem; color: #6b7280; }
-        .info {
-            background: #fff;
-            border: 1px solid #e5e7eb;
-            border-radius: 8px;
-            padding: 1.25rem;
-            font-size: .95rem;
-        }
-        .info ul { padding-left: 1.25rem; margin-top: .5rem; }
-        footer { text-align: center; color: #6b7280; font-size: .85rem; padding: 2rem 1rem; }
+        :root { --bg:#f4f6f9; --card:#fff; --primary:#1a3a5c; --accent:#2d6da3; --danger:#c0392b; --border:#dce3ea; }
+        * { box-sizing:border-box; }
+        body { font-family: Arial, sans-serif; background:var(--bg); margin:0; color:#222; }
+        header { background:var(--primary); color:#fff; padding:18px 28px; }
+        header h1 { margin:0; font-size:24px; }
+        header p { margin:4px 0 0; font-size:13px; opacity:.85; }
+        nav { background:#142e49; padding:0 20px; display:flex; gap:4px; flex-wrap:wrap; }
+        nav button { background:transparent; color:#dbe7f3; border:none; padding:12px 16px; cursor:pointer; font-size:14px; border-bottom:3px solid transparent; }
+        nav button.active { color:#fff; border-bottom-color:#5dade2; font-weight:bold; }
+        main { max-width:1200px; margin:24px auto; padding:0 16px; }
+        .panel { display:none; }
+        .panel.active { display:block; }
+        .card { background:var(--card); border:1px solid var(--border); border-radius:8px; padding:18px; margin-bottom:18px; }
+        .card h2 { margin:0 0 14px; font-size:18px; color:var(--primary); }
+        .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; }
+        label { display:block; font-size:13px; margin-bottom:4px; color:#444; }
+        input, select { width:100%; padding:8px 10px; border:1px solid #bbb; border-radius:4px; font-size:14px; }
+        select[multiple] { min-height:90px; }
+        .actions { margin-top:14px; display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+        .btn { padding:8px 16px; border:none; border-radius:4px; cursor:pointer; font-size:14px; }
+        .btn-primary { background:var(--accent); color:#fff; }
+        .btn-secondary { background:#7f8c8d; color:#fff; }
+        .btn-danger { background:var(--danger); color:#fff; padding:5px 10px; font-size:12px; }
+        .btn-edit { background:#e67e22; color:#fff; padding:5px 10px; font-size:12px; }
+        .btn-pdf { background:#27ae60; color:#fff; text-decoration:none; display:inline-block; }
+        table { width:100%; border-collapse:collapse; font-size:13px; }
+        th, td { border-bottom:1px solid var(--border); padding:9px 8px; text-align:left; vertical-align:top; }
+        th { background:#f0f4f8; color:#333; }
+        .msg { padding:10px 12px; border-radius:4px; margin-bottom:12px; font-size:13px; display:none; }
+        .msg.ok { display:block; background:#eafaf1; color:#1e8449; border:1px solid #a9dfbf; }
+        .msg.err { display:block; background:#fdedec; color:#c0392b; border:1px solid #f5b7b1; }
+        .muted { color:#777; font-size:12px; }
+        .row-actions { white-space:nowrap; display:flex; gap:6px; }
+        .topbar { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:14px; }
     </style>
 </head>
 <body>
 <header>
-    <h1>Empresarial</h1>
-    <p>API REST para la gestión de departamentos, empleados, credenciales y proyectos</p>
+    <h1>Sistema de Gestión Empresarial</h1>
+    <p>Gestión de departamentos, empleados, credenciales y proyectos</p>
 </header>
-
+<nav>
+    <button class="active" data-tab="departamentos" onclick="showTab('departamentos')">Departamentos</button>
+    <button data-tab="empleados" onclick="showTab('empleados')">Empleados</button>
+    <button data-tab="credenciales" onclick="showTab('credenciales')">Credenciales (1:1)</button>
+    <button data-tab="proyectos" onclick="showTab('proyectos')">Proyectos (N:M)</button>
+    <button data-tab="reporte" onclick="showTab('reporte')">Reporte PDF</button>
+</nav>
 <main>
-    <h2>Recursos disponibles</h2>
-    <div class="grid">
-        <a class="card" href="http://localhost:8080/api/status">
-            <strong>Estado de la API</strong>
-            <code>GET /api/status</code>
-        </a>
-        <a class="card" href="http://localhost:8080/api/departamentos">
-            <strong>Departamentos</strong>
-            <code>GET /api/departamentos</code>
-        </a>
-        <a class="card" href="http://localhost:8080/api/empleados">
-            <strong>Empleados</strong>
-            <code>GET /api/empleados</code>
-        </a>
-        <a class="card" href="http://localhost:8080/api/credenciales">
-            <strong>Credenciales</strong>
-            <code>GET /api/credenciales</code>
-        </a>
-        <a class="card" href="http://localhost:8080/api/proyectos">
-            <strong>Proyectos</strong>
-            <code>GET /api/proyectos</code>
-        </a>
-        <a class="card" href="http://localhost:8080/api/reportes/empleados-pdf">
-            <strong>Reporte de empleados (PDF)</strong>
-            <code>GET /api/reportes/empleados-pdf</code>
-        </a>
-    </div>
+    <div id="msg" class="msg"></div>
 
-    <div class="info">
-        <h2>Cómo usarla</h2>
-        <p>Cada recurso acepta <code>GET</code> para listar o consultar por <code>/{id}</code>, y los recursos de empleados,
-            credenciales y proyectos también admiten <code>POST</code>, <code>PUT /{id}</code> y <code>DELETE /{id}</code>
-            con datos JSON.</p>
-        <ul>
-            <li>Ejemplo: <code>POST /api/proyectos</code> con <code>{"nombre": "Proyecto A", "descripcion": "Descripcion", "presupuesto": 1000}</code></li>
-            <li>Los errores se devuelven con un código HTTP y un mensaje descriptivo en JSON.</li>
-        </ul>
-    </div>
+    <section id="tab-departamentos" class="panel active">
+        <div class="card">
+            <h2 id="dep-form-title">Nuevo Departamento</h2>
+            <form id="dep-form" onsubmit="saveDepartamento(event)">
+                <input type="hidden" id="dep-id">
+                <div class="grid">
+                    <div><label>Nombre *</label><input id="dep-nombre" required maxlength="75"></div>
+                    <div><label>Ubicación</label><input id="dep-ubicacion" maxlength="75"></div>
+                </div>
+                <div class="actions">
+                    <button class="btn btn-primary" type="submit">Guardar</button>
+                    <button class="btn btn-secondary" type="button" onclick="resetDep()">Cancelar</button>
+                </div>
+            </form>
+        </div>
+        <div class="card">
+            <div class="topbar"><h2>Departamentos</h2><button class="btn btn-secondary" onclick="loadDepartamentos()">Actualizar</button></div>
+            <table>
+                <thead><tr><th>ID</th><th>Nombre</th><th>Ubicación</th><th># Empleados</th><th>Acciones</th></tr></thead>
+                <tbody id="dep-tbody"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <section id="tab-empleados" class="panel">
+        <div class="card">
+            <h2 id="emp-form-title">Nuevo Empleado</h2>
+            <form id="emp-form" onsubmit="saveEmpleado(event)">
+                <input type="hidden" id="emp-id">
+                <div class="grid">
+                    <div><label>Nombre *</label><input id="emp-nombre" required maxlength="100"></div>
+                    <div><label>Apellido *</label><input id="emp-apellido" required maxlength="100"></div>
+                    <div><label>Cargo *</label><input id="emp-cargo" required maxlength="100"></div>
+                    <div><label>Salario *</label><input id="emp-salario" type="number" step="0.01" min="0.01" required></div>
+                    <div><label>Departamento (1:N) *</label><select id="emp-departamento" required></select></div>
+                    <div><label>Proyectos (N:M) <span class="muted">(Ctrl/Cmd para varios)</span></label><select id="emp-proyectos" multiple></select></div>
+                </div>
+                <div class="actions">
+                    <button class="btn btn-primary" type="submit">Guardar</button>
+                    <button class="btn btn-secondary" type="button" onclick="resetEmp()">Cancelar</button>
+                </div>
+            </form>
+        </div>
+        <div class="card">
+            <div class="topbar"><h2>Empleados</h2><button class="btn btn-secondary" onclick="loadEmpleados()">Actualizar</button></div>
+            <table>
+                <thead><tr><th>ID</th><th>Nombre</th><th>Cargo</th><th>Salario</th><th>Departamento</th><th>Credencial</th><th>Proyectos</th><th>Acciones</th></tr></thead>
+                <tbody id="emp-tbody"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <section id="tab-credenciales" class="panel">
+        <div class="card">
+            <h2 id="cred-form-title">Nueva Credencial (1:1 con Empleado)</h2>
+            <form id="cred-form" onsubmit="saveCredencial(event)">
+                <input type="hidden" id="cred-id">
+                <div class="grid">
+                    <div><label>Código Tarjeta *</label><input id="cred-codigo" required maxlength="30"></div>
+                    <div><label>Nivel Acceso *</label><input id="cred-nivel" required maxlength="50" placeholder="Ej: ADMIN, BASICO"></div>
+                    <div><label>Empleado *</label><select id="cred-empleado" required></select></div>
+                    <div><label>Activa</label><select id="cred-activa"><option value="true">Sí</option><option value="false">No</option></select></div>
+                </div>
+                <div class="actions">
+                    <button class="btn btn-primary" type="submit">Guardar</button>
+                    <button class="btn btn-secondary" type="button" onclick="resetCred()">Cancelar</button>
+                </div>
+            </form>
+        </div>
+        <div class="card">
+            <div class="topbar"><h2>Credenciales</h2><button class="btn btn-secondary" onclick="loadCredenciales()">Actualizar</button></div>
+            <table>
+                <thead><tr><th>ID</th><th>Código</th><th>Nivel</th><th>Activa</th><th>Empleado</th><th>Acciones</th></tr></thead>
+                <tbody id="cred-tbody"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <section id="tab-proyectos" class="panel">
+        <div class="card">
+            <h2 id="proy-form-title">Nuevo Proyecto</h2>
+            <form id="proy-form" onsubmit="saveProyecto(event)">
+                <input type="hidden" id="proy-id">
+                <div class="grid">
+                    <div><label>Nombre *</label><input id="proy-nombre" required maxlength="120"></div>
+                    <div><label>Presupuesto *</label><input id="proy-presupuesto" type="number" step="0.01" min="0.01" required></div>
+                    <div style="grid-column:1/-1"><label>Descripción</label><input id="proy-descripcion" maxlength="255"></div>
+                </div>
+                <div class="actions">
+                    <button class="btn btn-primary" type="submit">Guardar</button>
+                    <button class="btn btn-secondary" type="button" onclick="resetProy()">Cancelar</button>
+                </div>
+            </form>
+        </div>
+        <div class="card">
+            <div class="topbar"><h2>Proyectos</h2><button class="btn btn-secondary" onclick="loadProyectos()">Actualizar</button></div>
+            <table>
+                <thead><tr><th>ID</th><th>Nombre</th><th>Descripción</th><th>Presupuesto</th><th>Empleados asignados</th><th>Acciones</th></tr></thead>
+                <tbody id="proy-tbody"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <section id="tab-reporte" class="panel">
+        <div class="card">
+            <h2>Reporte PDF</h2>
+            <p>Genera un reporte en PDF que combina datos de <strong>Empleado</strong> y <strong>Departamento</strong> (consulta con JOIN).</p>
+            <a class="btn btn-pdf" href="/api/reportes/empleados-pdf" target="_blank">Descargar reporte de empleados (PDF)</a>
+        </div>
+    </section>
 </main>
 
-<footer>Spring Boot + MySQL &middot; Empresarial</footer>
+<script>
+const API = '';
+let departamentos = [], empleados = [], proyectos = [], credenciales = [];
+
+function showMsg(text, ok) {
+    const el = document.getElementById('msg');
+    el.className = 'msg ' + (ok ? 'ok' : 'err');
+    el.textContent = text;
+    setTimeout(() => { if (el.textContent === text) el.className = 'msg'; }, 4000);
+}
+async function api(path, opts={}) {
+    const res = await fetch(API + path, { headers: {'Content-Type':'application/json'}, ...opts });
+    if (res.status === 204) return null;
+    const data = await res.json().catch(() => null);
+    if (!res.ok) {
+        const msg = (data && (data.message || data.error)) || ('Error ' + res.status);
+        throw new Error(msg);
+    }
+    return data;
+}
+function escapeHtml(s) { return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function selectedValues(sel) { return Array.from(sel.selectedOptions).map(o => Number(o.value)); }
+function setSelected(sel, values) { const set = new Set((values||[]).map(Number)); Array.from(sel.options).forEach(o => o.selected = set.has(Number(o.value))); }
+
+function showTab(name) {
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('nav button').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
+    document.getElementById('tab-' + name).classList.add('active');
+    document.getElementById('msg').className = 'msg';
+    if (name === 'departamentos') loadDepartamentos();
+    if (name === 'empleados') { loadDepartamentos().then(fillEmpleadoSelects); loadProyectos().then(fillEmpleadoSelects); loadEmpleados(); }
+    if (name === 'credenciales') { loadEmpleados().then(fillCredEmpleadoSelect); loadCredenciales(); }
+    if (name === 'proyectos') loadProyectos();
+}
+
+async function loadDepartamentos() {
+    departamentos = await api('/api/departamentos');
+    const tb = document.getElementById('dep-tbody');
+    tb.innerHTML = departamentos.map(d => `<tr>
+        <td>${d.id}</td><td>${escapeHtml(d.nombre)}</td><td>${escapeHtml(d.ubicacion||'')}</td><td>${d.numeroEmpleados ?? 0}</td>
+        <td class="row-actions">
+            <button class="btn btn-edit" onclick="editDep(${d.id})">Editar</button>
+            <button class="btn btn-danger" onclick="deleteDep(${d.id})">Eliminar</button>
+        </td></tr>`).join('') || '<tr><td colspan="5" class="muted">Sin registros</td></tr>';
+    fillEmpleadoSelects();
+    return departamentos;
+}
+function editDep(id) {
+    const d = departamentos.find(x=>x.id===id); if(!d) return;
+    document.getElementById('dep-id').value = d.id;
+    document.getElementById('dep-nombre').value = d.nombre;
+    document.getElementById('dep-ubicacion').value = d.ubicacion || '';
+    document.getElementById('dep-form-title').textContent = 'Editar Departamento #' + d.id;
+}
+function resetDep() {
+    document.getElementById('dep-form').reset();
+    document.getElementById('dep-id').value = '';
+    document.getElementById('dep-form-title').textContent = 'Nuevo Departamento';
+}
+async function saveDepartamento(e) {
+    e.preventDefault();
+    const id = document.getElementById('dep-id').value;
+    const body = { nombre: document.getElementById('dep-nombre').value.trim(), ubicacion: document.getElementById('dep-ubicacion').value.trim() };
+    try {
+        if (id) await api('/api/departamentos/' + id, {method:'PUT', body: JSON.stringify(body)});
+        else await api('/api/departamentos', {method:'POST', body: JSON.stringify(body)});
+        showMsg('Departamento guardado.', true); resetDep(); loadDepartamentos();
+    } catch(err) { showMsg(err.message, false); }
+}
+async function deleteDep(id) {
+    if (!confirm('¿Eliminar departamento #' + id + '? (también eliminará sus empleados por cascada)')) return;
+    try { await api('/api/departamentos/' + id, {method:'DELETE'}); showMsg('Departamento eliminado.', true); loadDepartamentos(); }
+    catch(err) { showMsg(err.message, false); }
+}
+
+function fillEmpleadoSelects() {
+    const depSel = document.getElementById('emp-departamento');
+    const currentDep = depSel.value;
+    depSel.innerHTML = '<option value="">-- Seleccione --</option>' + departamentos.map(d => `<option value="${d.id}">${escapeHtml(d.nombre)}</option>`).join('');
+    if (currentDep) depSel.value = currentDep;
+    const proySel = document.getElementById('emp-proyectos');
+    const current = selectedValues(proySel);
+    proySel.innerHTML = proyectos.map(p => `<option value="${p.id}">${escapeHtml(p.nombre)}</option>`).join('');
+    setSelected(proySel, current);
+}
+async function loadEmpleados() {
+    empleados = await api('/api/empleados');
+    const tb = document.getElementById('emp-tbody');
+    tb.innerHTML = empleados.map(e => {
+        const cred = e.credencial ? `${escapeHtml(e.credencial.codigoTarjeta)} (${escapeHtml(e.credencial.nivelAcceso)})` : '<span class="muted">Sin credencial</span>';
+        const proys = (e.proyectos && e.proyectos.length) ? e.proyectos.map(p=>escapeHtml(p.nombre)).join(', ') : '<span class="muted">Ninguno</span>';
+        return `<tr>
+            <td>${e.id}</td><td>${escapeHtml(e.nombre)} ${escapeHtml(e.apellido)}</td><td>${escapeHtml(e.cargo)}</td>
+            <td>$${Number(e.salario).toFixed(2)}</td><td>${escapeHtml(e.departamento ? e.departamento.nombre : '')}</td>
+            <td>${cred}</td><td>${proys}</td>
+            <td class="row-actions">
+                <button class="btn btn-edit" onclick="editEmp(${e.id})">Editar</button>
+                <button class="btn btn-danger" onclick="deleteEmp(${e.id})">Eliminar</button>
+            </td></tr>`;
+    }).join('') || '<tr><td colspan="8" class="muted">Sin registros</td></tr>';
+    fillCredEmpleadoSelect();
+    return empleados;
+}
+function editEmp(id) {
+    const e = empleados.find(x=>x.id===id); if(!e) return;
+    document.getElementById('emp-id').value = e.id;
+    document.getElementById('emp-nombre').value = e.nombre;
+    document.getElementById('emp-apellido').value = e.apellido;
+    document.getElementById('emp-cargo').value = e.cargo;
+    document.getElementById('emp-salario').value = e.salario;
+    fillEmpleadoSelects();
+    document.getElementById('emp-departamento').value = e.departamento ? e.departamento.id : '';
+    setSelected(document.getElementById('emp-proyectos'), (e.proyectos||[]).map(p=>p.id));
+    document.getElementById('emp-form-title').textContent = 'Editar Empleado #' + e.id;
+    showTab('empleados');
+}
+function resetEmp() {
+    document.getElementById('emp-form').reset();
+    document.getElementById('emp-id').value = '';
+    document.getElementById('emp-form-title').textContent = 'Nuevo Empleado';
+}
+async function saveEmpleado(e) {
+    e.preventDefault();
+    const id = document.getElementById('emp-id').value;
+    const body = {
+        nombre: document.getElementById('emp-nombre').value.trim(),
+        apellido: document.getElementById('emp-apellido').value.trim(),
+        cargo: document.getElementById('emp-cargo').value.trim(),
+        salario: parseFloat(document.getElementById('emp-salario').value),
+        departamentoId: Number(document.getElementById('emp-departamento').value),
+        proyectoIds: selectedValues(document.getElementById('emp-proyectos'))
+    };
+    try {
+        if (id) await api('/api/empleados/' + id, {method:'PUT', body: JSON.stringify(body)});
+        else await api('/api/empleados', {method:'POST', body: JSON.stringify(body)});
+        showMsg('Empleado guardado.', true); resetEmp(); await loadEmpleados();
+    } catch(err) { showMsg(err.message, false); }
+}
+async function deleteEmp(id) {
+    if (!confirm('¿Eliminar empleado #' + id + '?')) return;
+    try { await api('/api/empleados/' + id, {method:'DELETE'}); showMsg('Empleado eliminado.', true); loadEmpleados(); }
+    catch(err) { showMsg(err.message, false); }
+}
+
+function fillCredEmpleadoSelect() {
+    const sel = document.getElementById('cred-empleado');
+    const current = sel.value;
+    sel.innerHTML = '<option value="">-- Seleccione --</option>' + empleados.map(e => `<option value="${e.id}">${e.id} - ${escapeHtml(e.nombre)} ${escapeHtml(e.apellido)}</option>`).join('');
+    if (current) sel.value = current;
+}
+async function loadCredenciales() {
+    credenciales = await api('/api/credenciales');
+    const tb = document.getElementById('cred-tbody');
+    tb.innerHTML = credenciales.map(c => `<tr>
+        <td>${c.id}</td><td>${escapeHtml(c.codigoTarjeta)}</td><td>${escapeHtml(c.nivelAcceso)}</td>
+        <td>${c.activa ? 'Sí' : 'No'}</td><td>${c.empleado ? escapeHtml(c.empleado.nombre + ' ' + c.empleado.apellido) : ''}</td>
+        <td class="row-actions">
+            <button class="btn btn-edit" onclick="editCred(${c.id})">Editar</button>
+            <button class="btn btn-danger" onclick="deleteCred(${c.id})">Eliminar</button>
+        </td></tr>`).join('') || '<tr><td colspan="6" class="muted">Sin registros</td></tr>';
+    return credenciales;
+}
+function editCred(id) {
+    const c = credenciales.find(x=>x.id===id); if(!c) return;
+    document.getElementById('cred-id').value = c.id;
+    document.getElementById('cred-codigo').value = c.codigoTarjeta;
+    document.getElementById('cred-nivel').value = c.nivelAcceso;
+    document.getElementById('cred-activa').value = String(c.activa);
+    fillCredEmpleadoSelect();
+    document.getElementById('cred-empleado').value = c.empleado ? c.empleado.id : '';
+    document.getElementById('cred-form-title').textContent = 'Editar Credencial #' + c.id;
+}
+function resetCred() {
+    document.getElementById('cred-form').reset();
+    document.getElementById('cred-id').value = '';
+    document.getElementById('cred-form-title').textContent = 'Nueva Credencial (1:1 con Empleado)';
+}
+async function saveCredencial(e) {
+    e.preventDefault();
+    const id = document.getElementById('cred-id').value;
+    const body = {
+        codigoTarjeta: document.getElementById('cred-codigo').value.trim(),
+        nivelAcceso: document.getElementById('cred-nivel').value.trim(),
+        activa: document.getElementById('cred-activa').value === 'true',
+        empleadoId: Number(document.getElementById('cred-empleado').value)
+    };
+    try {
+        if (id) await api('/api/credenciales/' + id, {method:'PUT', body: JSON.stringify(body)});
+        else await api('/api/credenciales', {method:'POST', body: JSON.stringify(body)});
+        showMsg('Credencial guardada.', true); resetCred(); loadCredenciales(); loadEmpleados();
+    } catch(err) { showMsg(err.message, false); }
+}
+async function deleteCred(id) {
+    if (!confirm('¿Eliminar credencial #' + id + '?')) return;
+    try { await api('/api/credenciales/' + id, {method:'DELETE'}); showMsg('Credencial eliminada.', true); loadCredenciales(); loadEmpleados(); }
+    catch(err) { showMsg(err.message, false); }
+}
+
+async function loadProyectos() {
+    proyectos = await api('/api/proyectos');
+    const tb = document.getElementById('proy-tbody');
+    tb.innerHTML = proyectos.map(p => {
+        const emps = (p.empleados && p.empleados.length) ? p.empleados.map(e=>escapeHtml(e.nombre+' '+e.apellido)).join(', ') : '<span class="muted">Ninguno</span>';
+        return `<tr>
+            <td>${p.id}</td><td>${escapeHtml(p.nombre)}</td><td>${escapeHtml(p.descripcion||'')}</td>
+            <td>$${Number(p.presupuesto).toFixed(2)}</td><td>${emps}</td>
+            <td class="row-actions">
+                <button class="btn btn-edit" onclick="editProy(${p.id})">Editar</button>
+                <button class="btn btn-danger" onclick="deleteProy(${p.id})">Eliminar</button>
+            </td></tr>`;
+    }).join('') || '<tr><td colspan="6" class="muted">Sin registros</td></tr>';
+    fillEmpleadoSelects();
+    return proyectos;
+}
+function editProy(id) {
+    const p = proyectos.find(x=>x.id===id); if(!p) return;
+    document.getElementById('proy-id').value = p.id;
+    document.getElementById('proy-nombre').value = p.nombre;
+    document.getElementById('proy-descripcion').value = p.descripcion || '';
+    document.getElementById('proy-presupuesto').value = p.presupuesto;
+    document.getElementById('proy-form-title').textContent = 'Editar Proyecto #' + p.id;
+}
+function resetProy() {
+    document.getElementById('proy-form').reset();
+    document.getElementById('proy-id').value = '';
+    document.getElementById('proy-form-title').textContent = 'Nuevo Proyecto';
+}
+async function saveProyecto(e) {
+    e.preventDefault();
+    const id = document.getElementById('proy-id').value;
+    const body = {
+        nombre: document.getElementById('proy-nombre').value.trim(),
+        descripcion: document.getElementById('proy-descripcion').value.trim(),
+        presupuesto: parseFloat(document.getElementById('proy-presupuesto').value)
+    };
+    try {
+        if (id) await api('/api/proyectos/' + id, {method:'PUT', body: JSON.stringify(body)});
+        else await api('/api/proyectos', {method:'POST', body: JSON.stringify(body)});
+        showMsg('Proyecto guardado.', true); resetProy(); loadProyectos();
+    } catch(err) { showMsg(err.message, false); }
+}
+async function deleteProy(id) {
+    if (!confirm('¿Eliminar proyecto #' + id + '?')) return;
+    try { await api('/api/proyectos/' + id, {method:'DELETE'}); showMsg('Proyecto eliminado.', true); loadProyectos(); }
+    catch(err) { showMsg(err.message, false); }
+}
+
+(async function init() {
+    try {
+        await Promise.all([loadDepartamentos(), loadProyectos(), loadEmpleados(), loadCredenciales()]);
+    } catch(err) { showMsg('Error cargando datos: ' + err.message, false); }
+})();
+</script>
 </body>
 </html>
