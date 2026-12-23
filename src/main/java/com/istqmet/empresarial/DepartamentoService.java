@@ -1,6 +1,5 @@
 package com.istqmet.empresarial;
 
-import com.itsqmet.empresarial.DepartamentoRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import java.util.List;
@@ -15,12 +14,12 @@ public class DepartamentoService {
     }
 
     public List<DepartamentoResponse> listarTodos(){
-        return departamentoRepository.finAll().stream().map(DepartamentoResponse::desdeEntidad).toList();
+        return departamentoRepository.findAll().stream().map(DepartamentoResponse::desdeEntidad).toList();
     }
 
     public DepartamentoResponse buscarPorId(Long id) {
         Departamento d = departamentoRepository.findById(id)
-                .orElseThrow(() -> new RecursoNoEncontradoException("Departamento" + id + "no encontrado"));
+                .orElseThrow(() -> new RecursoNoEncontradoException("Departamento " + id + " no encontrado"));
         return DepartamentoResponse.desdeEntidad(d);
     }
 
@@ -34,22 +33,22 @@ public class DepartamentoService {
     }
 
     @Transactional
-    public DepartementoResponse actualizar(Long id, DepartamentoRequest req){
-        Departamento d = departamentoRepository.findBy(id)
-                .orElseTrow(() -> new RecursoNoEncontradoException("Departamento" + id + "no encontrado"));
+    public DepartamentoResponse actualizar(Long id, DepartamentoRequest req){
+        Departamento d = departamentoRepository.findById(id)
+                .orElseThrow(() -> new RecursoNoEncontradoException("Departamento " + id + " no encontrado"));
         String nombre = req.nombre().trim();
         if(!d.getNombre().equalsIgnoreCase(nombre)&&departamentoRepository.existsByNombreIgnoreCase(nombre)){
-            throw new ConflictoNegocionException("Ya existe un departamento con el nombre '" + nombre + "'");
+            throw new ConflictoNegocioException("Ya existe un departamento con el nombre '" + nombre + "'");
         }
         d.setNombre(nombre);
         d.setUbicacion(req.ubicacion());
-        return DepartamentoResponse.desdeEntidad(departamentoRepository.save(d);
+        return DepartamentoResponse.desdeEntidad(departamentoRepository.save(d));
     }
 
     @Transactional
     public void eliminar(Long id){
-        if(!departamentoRepository.existesById(id)){
-            throw new RecursoNoEcnontradoException ("Departamento" + id + "no ecnontrodo");
+        if(!departamentoRepository.existsById(id)){
+            throw new RecursoNoEncontradoException("Departamento " + id + " no encontrado");
         }
         departamentoRepository.deleteById(id);
     }

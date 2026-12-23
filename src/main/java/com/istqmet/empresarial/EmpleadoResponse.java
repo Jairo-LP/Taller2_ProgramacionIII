@@ -1,4 +1,4 @@
-package com.itsqmet.empresarial;
+package com.istqmet.empresarial;
 
 import java.util.List;
 

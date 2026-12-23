@@ -1,10 +1,103 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Empresarial - API de Gestión</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: #f4f6f9;
+            color: #1f2937;
+            line-height: 1.6;
+        }
+        header {
+            background: #1e3a5f;
+            color: #fff;
+            padding: 3rem 1.5rem;
+            text-align: center;
+        }
+        header h1 { font-size: 2rem; margin-bottom: .5rem; }
+        header p { opacity: .85; }
+        main { max-width: 900px; margin: 2rem auto; padding: 0 1.5rem; }
+        h2 { font-size: 1.25rem; margin-bottom: 1rem; color: #1e3a5f; }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        .card {
+            background: #fff;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 1.25rem;
+            text-decoration: none;
+            color: inherit;
+            transition: border-color .2s, box-shadow .2s;
+        }
+        .card:hover { border-color: #1e3a5f; box-shadow: 0 2px 8px rgba(30, 58, 95, .1); }
+        .card strong { display: block; color: #1e3a5f; margin-bottom: .25rem; }
+        .card code { font-size: .85rem; color: #6b7280; }
+        .info {
+            background: #fff;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 1.25rem;
+            font-size: .95rem;
+        }
+        .info ul { padding-left: 1.25rem; margin-top: .5rem; }
+        footer { text-align: center; color: #6b7280; font-size: .85rem; padding: 2rem 1rem; }
+    </style>
 </head>
 <body>
+<header>
+    <h1>Empresarial</h1>
+    <p>API REST para la gestión de departamentos, empleados, credenciales y proyectos</p>
+</header>
 
+<main>
+    <h2>Recursos disponibles</h2>
+    <div class="grid">
+        <a class="card" href="http://localhost:8080/api/status">
+            <strong>Estado de la API</strong>
+            <code>GET /api/status</code>
+        </a>
+        <a class="card" href="http://localhost:8080/api/departamentos">
+            <strong>Departamentos</strong>
+            <code>GET /api/departamentos</code>
+        </a>
+        <a class="card" href="http://localhost:8080/api/empleados">
+            <strong>Empleados</strong>
+            <code>GET /api/empleados</code>
+        </a>
+        <a class="card" href="http://localhost:8080/api/credenciales">
+            <strong>Credenciales</strong>
+            <code>GET /api/credenciales</code>
+        </a>
+        <a class="card" href="http://localhost:8080/api/proyectos">
+            <strong>Proyectos</strong>
+            <code>GET /api/proyectos</code>
+        </a>
+        <a class="card" href="http://localhost:8080/api/reportes/empleados-pdf">
+            <strong>Reporte de empleados (PDF)</strong>
+            <code>GET /api/reportes/empleados-pdf</code>
+        </a>
+    </div>
+
+    <div class="info">
+        <h2>Cómo usarla</h2>
+        <p>Cada recurso acepta <code>GET</code> para listar o consultar por <code>/{id}</code>, y los recursos de empleados,
+            credenciales y proyectos también admiten <code>POST</code>, <code>PUT /{id}</code> y <code>DELETE /{id}</code>
+            con datos JSON.</p>
+        <ul>
+            <li>Ejemplo: <code>POST /api/proyectos</code> con <code>{"nombre": "Proyecto A", "descripcion": "Descripcion", "presupuesto": 1000}</code></li>
+            <li>Los errores se devuelven con un código HTTP y un mensaje descriptivo en JSON.</li>
+        </ul>
+    </div>
+</main>
+
+<footer>Spring Boot + MySQL &middot; Empresarial</footer>
 </body>
 </html>

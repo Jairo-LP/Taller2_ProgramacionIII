@@ -2,8 +2,7 @@ package com.istqmet.empresarial;
 
 import jakarta.persistence.*;
 
-import javax.annotation.processing.Generated;
-import java.util.List;
+import java.util.HashSet;
 import java.util.Set;
 
 @Entity
@@ -23,7 +22,7 @@ public class Proyecto {
     private Double presupuesto;
 
     //n:m con empleados
-    @ManyToMany(mappeBy = "proyectos")
+    @ManyToMany(mappedBy = "proyectos")
     private Set<Empleado> empleados = new HashSet<>();
 
     public Proyecto(){}
@@ -55,7 +54,7 @@ public class Proyecto {
     public Double getPresupuesto() {
         return presupuesto;
     }
-    public void setPresupestos(Double presupesto) {
+    public void setPresupuesto(Double presupuesto) {
         this.presupuesto = presupuesto;
     }
     public Set<Empleado> getEmpleados() {
@@ -63,7 +62,5 @@ public class Proyecto {
     }
     public void setEmpleados(Set<Empleado> empleados) {
         this.empleados = empleados;
-    }
-
     }
 }

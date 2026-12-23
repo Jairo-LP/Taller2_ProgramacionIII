@@ -2,7 +2,7 @@ package com.istqmet.empresarial;
 
 public record DepartamentoResponse (
         Long id,
-        String nombre;
+        String nombre,
         String ubicacion,
         int totalEmpleados
 ) {

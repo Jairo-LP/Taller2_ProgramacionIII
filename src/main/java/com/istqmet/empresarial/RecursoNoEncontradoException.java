@@ -1,4 +1,4 @@
-package com.itsqmet.empresarial;
+package com.istqmet.empresarial;
 
 public class RecursoNoEncontradoException extends RuntimeException {
     public RecursoNoEncontradoException(String mensaje) {

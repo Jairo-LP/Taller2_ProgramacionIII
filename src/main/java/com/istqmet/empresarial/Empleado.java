@@ -1,4 +1,4 @@
-package com.itsqmet.empresarial;
+package com.istqmet.empresarial;
 
 import jakarta.persistence.*;
 import java.util.HashSet;

@@ -16,27 +16,27 @@ import static org.mockito.Mockito.when;
 class EmpresarialApplicationTests {
 
     @Mock
-    private EmpresarialResponsitory empresarialResponsitory;
+    private DepartamentoRepository departamentoRepository;
 
     @InjectMocks
-    private EmpresarialService empresarialService;
+    private DepartamentoService departamentoService;
 
     @Test
     void crearDepartamentoRetornaRespuesta() {
         DepartamentoRequest req = new DepartamentoRequest("Tecnologia", "Piso 3");
         Departamento saved = new Departamento("Tecnologia", "Piso 3");
         saved.setId(1L);
-        when(EmpresarialRepository.existsByNombreIgnoreCase("Tecnologia")).thenReturn(false);
-        when(EmpresarialRepository.save(any(Departamento.class))).thenReturn(saved);
+        when(departamentoRepository.existsByNombreIgnoreCase("Tecnologia")).thenReturn(false);
+        when(departamentoRepository.save(any(Departamento.class))).thenReturn(saved);
 
-        DepartamentoResponse res = EmpresarialService.crear(req);
+        DepartamentoResponse res = departamentoService.crear(req);
         assertEquals(1L, res.id());
         assertEquals("Tecnologia", res.nombre());
     }
 
     @Test
     void buscarPorIdNoExistenteLanzaExcepcion() {
-        when(EmpresarialRepository.findById(99L)).thenReturn(Optional.empty());
-        assertThrows(RecursoNoEncontradoException.class, () -> EmpresarialService.buscarPorId(99L));
+        when(departamentoRepository.findById(99L)).thenReturn(Optional.empty());
+        assertThrows(RecursoNoEncontradoException.class, () -> departamentoService.buscarPorId(99L));
     }
 }

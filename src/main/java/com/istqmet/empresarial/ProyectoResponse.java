@@ -1,4 +1,4 @@
-package com.itsqmet.empresarial;
+package com.istqmet.empresarial;
 
 public record ProyectoResponse(
         Long id,

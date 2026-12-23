@@ -30,8 +30,8 @@ public class ProyectoController {
     }
 
     @PutMapping ("/{id}")
-    public ResponseEntity<ProyectoResponse> actualizar (@PathVariable long id, @Valid @RequestBody ProyectoRequest req){
-        return ReponseEntity.ok(proyectoService.actualizar(id, req));
+    public ResponseEntity<ProyectoResponse> actualizar (@PathVariable Long id, @Valid @RequestBody ProyectoRequest req){
+        return ResponseEntity.ok(proyectoService.actualizar(id, req));
     }
 
     @DeleteMapping("/{id}")
